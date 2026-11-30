@@ -5,6 +5,7 @@ import Link from "next/link";
 import { useRouter, usePathname } from "next/navigation";
 import { motion, AnimatePresence } from "motion/react";
 import { Menu, X, LogOut, ArrowRight, Compass, LayoutDashboard } from "lucide-react";
+import { clearUserSession } from "@/lib/session-auth";
 
 const NAV_LINKS = [
     { href: "/", label: "Home" },
@@ -32,8 +33,7 @@ export default function Navigation() {
     }, []);
 
     const handleLogout = () => {
-        localStorage.removeItem("user");
-        localStorage.removeItem("access_token");
+        clearUserSession();
         setUser(null);
         router.push("/login");
     };
