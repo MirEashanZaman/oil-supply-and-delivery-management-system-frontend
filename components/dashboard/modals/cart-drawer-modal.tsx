@@ -367,11 +367,11 @@ export const CartDrawerModal: React.FC<CartDrawerModalProps> = ({
                             <span className="text-lg font-mono tabular-nums font-semibold text-[#0F2747]">${cartTotalAmount.toFixed(2)} USD</span>
                         </div>
 
-                        <div className="flex items-center gap-2 w-full sm:w-auto">
+                        <div className="flex flex-col-reverse sm:flex-row items-stretch sm:items-center gap-2 w-full sm:w-auto">
                             <button
                                 type="button"
                                 onClick={onClose}
-                                className="w-1/3 sm:w-auto px-4 py-3 rounded-lg border border-[#E2E8F0] text-[#111827] font-medium text-xs hover:bg-[#F8F9FB] transition-colors cursor-pointer"
+                                className="w-full sm:w-auto px-4 py-3 rounded-lg border border-[#E2E8F0] text-[#111827] font-medium text-xs hover:bg-[#F8F9FB] transition-colors cursor-pointer"
                             >
                                 Keep Browsing
                             </button>
@@ -379,7 +379,7 @@ export const CartDrawerModal: React.FC<CartDrawerModalProps> = ({
                             <button
                                 type="button"
                                 onClick={onProceedToPayment}
-                                className="w-2/3 sm:w-auto px-6 py-3 rounded-lg bg-[#F59E0B] hover:bg-[#D97706] text-[#111827] font-medium text-xs sm:text-sm transition-colors cursor-pointer border-none flex items-center justify-center gap-2"
+                                className="w-full sm:w-auto px-6 py-3 rounded-lg bg-[#F59E0B] hover:bg-[#D97706] text-[#111827] font-medium text-xs sm:text-sm transition-colors cursor-pointer border-none flex items-center justify-center gap-2"
                             >
                                 <svg xmlns="http://www.w3.org/2000/svg" className="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth="1.5">
                                     <path strokeLinecap="round" strokeLinejoin="round" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z" />
