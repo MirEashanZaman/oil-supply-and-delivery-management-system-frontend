@@ -4,7 +4,7 @@ import { useEffect, useState } from "react";
 import Link from "next/link";
 import { useRouter, usePathname } from "next/navigation";
 import { motion, AnimatePresence } from "motion/react";
-import { Menu, X, LogOut, ArrowRight, Compass } from "lucide-react";
+import { Menu, X, LogOut, ArrowRight, Compass, LayoutDashboard } from "lucide-react";
 
 const NAV_LINKS = [
     { href: "/", label: "Home" },
@@ -47,14 +47,14 @@ export default function Navigation() {
             initial={{ opacity: 0, y: -6 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.32, ease: [0.22, 1, 0.36, 1] }}
-            className="bg-[#0F2747] text-white rounded-xl px-4 py-2 my-3 w-full max-w-[1240px] mx-auto border border-[#163860]"
+            className="bg-[#0F2747] text-white rounded-xl px-3.5 sm:px-4 py-2 my-2.5 sm:my-3 w-full max-w-[1240px] mx-auto border border-[#163860]"
         >
-            <div className="flex items-center justify-between gap-3 min-h-10">
-                <Link href="/" className="flex items-center gap-2.5 text-white font-semibold text-sm sm:text-base group">
+            <div className="flex items-center justify-between gap-2 sm:gap-3 min-h-11">
+                <Link href="/" className="flex items-center gap-2.5 text-white font-semibold text-sm sm:text-base group min-h-10">
                     <motion.span
                         whileHover={{ rotate: 12, scale: 1.05 }}
                         transition={{ type: "spring", stiffness: 400, damping: 20 }}
-                        className="w-7 h-7 rounded-md bg-[#F59E0B] text-[#111827] flex items-center justify-center font-semibold text-xs"
+                        className="w-8 h-8 sm:w-7 sm:h-7 rounded-lg sm:rounded-md bg-[#F59E0B] text-[#111827] flex items-center justify-center font-semibold text-xs shrink-0"
                     >
                         <Compass className="w-4 h-4 stroke-[2]" />
                     </motion.span>
@@ -91,49 +91,69 @@ export default function Navigation() {
                     })}
                 </div>
 
-                <div className="flex items-center gap-2.5">
+                <div className="flex items-center gap-2">
                     {!user ? (
-                        <div className="hidden sm:flex items-center gap-2.5">
+                        <>
                             <Link
                                 href="/login"
-                                className="px-3 h-8 inline-flex items-center text-slate-200 hover:text-white text-xs font-medium transition-colors"
+                                className="sm:hidden px-3 h-9 inline-flex items-center bg-[#F59E0B] text-[#111827] font-medium rounded-lg text-xs"
                             >
                                 Sign in
                             </Link>
-                            <motion.div whileHover={{ scale: 1.02 }} whileTap={{ scale: 0.97 }}>
+                            <div className="hidden sm:flex items-center gap-2.5">
                                 <Link
-                                    href="/registration"
-                                    className="px-3.5 h-8 inline-flex items-center gap-1.5 bg-[#F59E0B] hover:bg-[#D97706] text-[#111827] font-medium rounded-lg text-xs transition-colors"
+                                    href="/login"
+                                    className="px-3 h-9 inline-flex items-center text-slate-200 hover:text-white text-xs font-medium transition-colors"
                                 >
-                                    <span>Register</span>
-                                    <ArrowRight className="w-3.5 h-3.5" />
+                                    Sign in
                                 </Link>
-                            </motion.div>
-                        </div>
+                                <motion.div whileHover={{ scale: 1.02 }} whileTap={{ scale: 0.97 }}>
+                                    <Link
+                                        href="/registration"
+                                        className="px-3.5 h-9 inline-flex items-center gap-1.5 bg-[#F59E0B] hover:bg-[#D97706] text-[#111827] font-medium rounded-lg text-xs transition-colors"
+                                    >
+                                        <span>Register</span>
+                                        <ArrowRight className="w-3.5 h-3.5" />
+                                    </Link>
+                                </motion.div>
+                            </div>
+                        </>
                     ) : (
-                        <div className="hidden sm:flex items-center gap-3">
-                            <span className="text-xs text-slate-300 flex items-center gap-1.5">
-                                <span className="w-1.5 h-1.5 rounded-full bg-emerald-400" />
-                                {user.userName || user.name || "User"}
-                            </span>
-                            <motion.button
-                                whileTap={{ scale: 0.96 }}
-                                onClick={handleLogout}
-                                className="px-3 h-8 inline-flex items-center gap-1.5 bg-[#163860] hover:bg-[#1E4A7D] text-white font-medium rounded-lg text-xs transition-colors cursor-pointer"
-                            >
-                                <LogOut className="w-3.5 h-3.5" />
-                                <span>Sign out</span>
-                            </motion.button>
-                        </div>
+                        <>
+                            {pathname !== "/dashboard" && (
+                                <Link
+                                    href="/dashboard"
+                                    className="sm:hidden px-3 h-9 inline-flex items-center gap-1.5 bg-[#F59E0B] text-[#111827] font-medium rounded-lg text-xs"
+                                >
+                                    <LayoutDashboard className="w-3.5 h-3.5" />
+                                    <span>Portal</span>
+                                </Link>
+                            )}
+                            <div className="hidden sm:flex items-center gap-3">
+                                <span className="text-xs text-slate-300 flex items-center gap-1.5 max-w-[160px] truncate">
+                                    <span className="w-1.5 h-1.5 rounded-full bg-emerald-400 shrink-0" />
+                                    <span className="truncate">{user.userName || user.name || "User"}</span>
+                                </span>
+                                <motion.button
+                                    whileTap={{ scale: 0.96 }}
+                                    onClick={handleLogout}
+                                    className="px-3 h-9 inline-flex items-center gap-1.5 bg-[#163860] hover:bg-[#1E4A7D] text-white font-medium rounded-lg text-xs transition-colors cursor-pointer"
+                                >
+                                    <LogOut className="w-3.5 h-3.5" />
+                                    <span>Sign out</span>
+                                </motion.button>
+                            </div>
+                        </>
                     )}
 
                     <button
                         type="button"
                         onClick={() => setMobileMenuOpen((prev) => !prev)}
-                        className="md:hidden p-2 rounded-lg bg-[#163860] text-white hover:bg-[#1E4A7D] transition-colors"
+                        className="md:hidden w-10 h-10 inline-flex items-center justify-center rounded-lg bg-[#163860] text-white hover:bg-[#1E4A7D] transition-colors cursor-pointer"
                         aria-label="Toggle navigation menu"
+                        aria-expanded={mobileMenuOpen}
                     >
-                        {mobileMenuOpen ? <X className="w-4 h-4" /> : <Menu className="w-4 h-4" />}
+                        {mobileMenuOpen ? <X className="w-5 h-5" /> : <Menu className="w-5 h-5" />}
                     </button>
                 </div>
             </div>
@@ -153,45 +173,49 @@ export default function Navigation() {
                                     key={link.href}
                                     href={link.href}
                                     onClick={() => setMobileMenuOpen(false)}
-                                    className={`px-3 py-2 rounded-lg text-sm font-medium transition-colors ${
+                                    className={`px-3.5 min-h-11 flex items-center justify-between rounded-lg text-sm font-medium transition-colors ${
                                         isActive(link.href)
                                             ? "bg-[#163860] text-[#F59E0B]"
                                             : "text-slate-200 hover:bg-[#163860]/50"
                                     }`}
                                 >
-                                    {link.label}
+                                    <span>{link.label}</span>
+                                    {isActive(link.href) && (
+                                        <span className="w-1.5 h-1.5 rounded-full bg-[#F59E0B]" />
+                                    )}
                                 </Link>
                             ))}
 
-                            <div className="pt-2 border-t border-[#163860] flex flex-col gap-2">
+                            <div className="pt-2.5 mt-1 border-t border-[#163860] flex flex-col gap-2">
                                 {!user ? (
                                     <div className="grid grid-cols-2 gap-2">
                                         <Link
                                             href="/login"
                                             onClick={() => setMobileMenuOpen(false)}
-                                            className="text-center py-2 border border-slate-400 text-white font-medium rounded-lg text-sm"
+                                            className="min-h-11 flex items-center justify-center border border-slate-400 text-white font-medium rounded-lg text-sm"
                                         >
                                             Sign in
                                         </Link>
                                         <Link
                                             href="/registration"
                                             onClick={() => setMobileMenuOpen(false)}
-                                            className="text-center py-2 bg-[#F59E0B] text-[#111827] font-medium rounded-lg text-sm"
+                                            className="min-h-11 flex items-center justify-center bg-[#F59E0B] text-[#111827] font-medium rounded-lg text-sm"
                                         >
                                             Register
                                         </Link>
                                     </div>
                                 ) : (
-                                    <div className="flex items-center justify-between pt-1">
-                                        <span className="text-xs text-slate-300">
-                                            {user.userName || user.name || "User"}
+                                    <div className="flex items-center justify-between pt-1 gap-2">
+                                        <span className="text-xs text-slate-300 flex items-center gap-1.5 truncate">
+                                            <span className="w-2 h-2 rounded-full bg-emerald-400 shrink-0" />
+                                            <span className="truncate">{user.userName || user.name || "User"}</span>
                                         </span>
                                         <button
                                             onClick={() => {
                                                 setMobileMenuOpen(false);
                                                 handleLogout();
                                             }}
-                                            className="px-3 py-1.5 bg-[#163860] text-white font-medium rounded-lg text-xs inline-flex items-center gap-1.5"
+                                            className="px-3.5 min-h-10 bg-[#163860] text-white font-medium rounded-lg text-xs inline-flex items-center gap-1.5 shrink-0"
                                         >
                                             <LogOut className="w-3.5 h-3.5" />
                                             <span>Sign out</span>
