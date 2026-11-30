@@ -155,16 +155,16 @@ export const AdminMonitoringTab: React.FC<AdminMonitoringTabProps> = ({
           </div>
         </div>
 
-        <div className="flex flex-wrap items-center gap-1.5 pt-3 border-t border-[#F1F5F9]">
-          <span className="text-xs font-bold text-secondary-gray mr-1">Filter by Role:</span>
+        <div className="flex flex-nowrap sm:flex-wrap items-center gap-1.5 pt-3 border-t border-[#F1F5F9] overflow-x-auto no-scrollbar pb-1">
+          <span className="text-xs font-medium text-[#4B5565] mr-1 shrink-0">Role:</span>
           {["All", "Customer", "Dealer", "Supplier", "Deliveryman", "Admin"].map((roleOption) => (
             <button
               key={roleOption}
               type="button"
               onClick={() => setSelectedUserRole(roleOption)}
-              className={`px-3 py-1 text-xs font-bold rounded-lg transition-all cursor-pointer ${selectedUserRole === roleOption
-                ? "bg-[#0F2747] text-white shadow-sm"
-                : "bg-[#F1F5F9] text-secondary-gray hover:bg-[#E2E8F0] hover:text-dark-slate"
+              className={`px-3 py-1.5 text-xs font-medium rounded-lg transition-colors cursor-pointer shrink-0 ${selectedUserRole === roleOption
+                ? "bg-[#0F2747] text-white"
+                : "bg-[#F5F7FA] text-[#4B5565] hover:bg-[#E2E8F0] hover:text-[#111827]"
                 }`}
             >
               {roleOption}
@@ -173,7 +173,83 @@ export const AdminMonitoringTab: React.FC<AdminMonitoringTabProps> = ({
         </div>
       </div>
 
-      <div className="bg-white rounded-2xl border border-[#E2E8F0] overflow-hidden shadow-sm">
+      {/* Mobile Card List View for Phones */}
+      <div className="md:hidden space-y-3">
+        {loadingUsers ? (
+          <div className="bg-white p-6 rounded-2xl border border-[#E2E8F0] text-center text-xs text-[#4B5565]">
+            Loading users...
+          </div>
+        ) : filteredUsers.length === 0 ? (
+          <div className="bg-white p-6 rounded-2xl border border-[#E2E8F0] text-center text-xs text-[#4B5565]">
+            No users found matching query.
+          </div>
+        ) : (
+          filteredUsers.map((u, index) => {
+            const role = u.title || u.role || "User";
+            const isTargetAdmin = role.toLowerCase() === "admin";
+            const isDelivery = role.toLowerCase().includes("delivery");
+            const userStatus = (u.status || "active").toLowerCase();
+            const isPendingApproval = isDelivery && (userStatus === "pending_approval" || userStatus === "pending");
+            const cardKey = `mob-${u.id ?? "unknown"}-${index}-${role}-${u.email || "no-email"}`;
+
+            return (
+              <div key={cardKey} className="bg-white p-4 rounded-2xl border border-[#E2E8F0] space-y-2.5">
+                <div className="flex items-center justify-between gap-2 flex-wrap">
+                  <div className="flex items-center gap-2">
+                    <span className={`badge border-none font-medium text-xs px-2.5 py-0.5 ${getRoleBadgeColor(role)}`}>
+                      {role}
+                    </span>
+                    <span className="font-medium text-sm text-[#111827]">
+                      {u.userName || u.username || u.name}
+                    </span>
+                  </div>
+                  <span className={`text-[11px] font-medium px-2 py-0.5 rounded ${isPendingApproval ? "bg-amber-50 text-amber-800 border border-amber-200" : userStatus === "active" ? "bg-emerald-50 text-[#16A34A] border border-emerald-200" : "bg-[#F5F7FA] text-[#4B5565]"}`}>
+                    {isPendingApproval ? "Pending approval" : u.status || "Active"}
+                  </span>
+                </div>
+
+                <div className="text-xs text-[#4B5565] space-y-1">
+                  <p className="truncate">{u.email}</p>
+                  <p className="font-mono tabular-nums">Phone: {u.phoneNumber || u.phone || "—"} · Hub: {u.address || "—"}</p>
+                </div>
+
+                {!isTargetAdmin && (
+                  <div className="pt-2.5 border-t border-[#E2E8F0] flex items-center gap-2 flex-wrap">
+                    {isPendingApproval && (
+                      <button
+                        onClick={async () => {
+                          const name = u.userName || u.username || u.name || u.email || "Deliveryman";
+                          if (onApproveDeliveryman) {
+                            await onApproveDeliveryman(u.id, name);
+                            return;
+                          }
+                        }}
+                        className="btn btn-xs h-8 px-3 bg-[#16A34A] hover:bg-[#15803D] text-white font-medium border-none rounded-lg cursor-pointer"
+                      >
+                        Approve
+                      </button>
+                    )}
+                    <button
+                      onClick={() => onEditUser(u)}
+                      className="btn btn-xs h-8 px-3 bg-[#0F2747] hover:bg-[#163860] text-white font-medium border-none rounded-lg cursor-pointer"
+                    >
+                      Edit
+                    </button>
+                    <button
+                      onClick={() => onDeleteUser(u.id)}
+                      className="btn btn-xs h-8 px-3 bg-[#DC2626] hover:bg-[#B91C1C] text-white font-medium border-none rounded-lg cursor-pointer"
+                    >
+                      Delete
+                    </button>
+                  </div>
+                )}
+              </div>
+            );
+          })
+        )}
+      </div>
+
+      <div className="hidden md:block bg-white rounded-2xl border border-[#E2E8F0] overflow-hidden">
         <div className="overflow-x-auto">
           <table className="table w-full text-left">
             <thead className="bg-[#F8FAFC] text-dark-slate border-b border-[#E2E8F0]">
@@ -281,19 +357,22 @@ export const AdminMonitoringTab: React.FC<AdminMonitoringTabProps> = ({
       </div>
 
       {isCreateUserModalOpen && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center bg-[#EAF0F6]/90">
-          <div className="w-full max-w-[1400px] overflow-hidden rounded-2xl border border-[#E2E8F0] bg-[#F8FAFC] shadow-sm">
-            <div className="flex items-center justify-between border-b border-[#E2E8F0] px-6 py-4">
+        <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/60 p-3 sm:p-4">
+          <div className="w-full max-w-xl max-h-[90vh] overflow-y-auto rounded-2xl border border-[#E2E8F0] bg-white">
+            <div className="flex items-center justify-between border-b border-[#E2E8F0] px-5 sm:px-6 py-4 sticky top-0 bg-white z-10">
               <div>
-                <h2 className="text-xl font-medium text-[#111827]">Create New User</h2>
-                <p className="mt-1 text-xs text-[#6B7487]">Add a new account for any role in the system</p>
+                <h2 className="text-lg sm:text-xl font-medium text-[#111827]">Create New User</h2>
+                <p className="mt-0.5 text-xs text-[#6B7487]">Add a new account for any role in the system</p>
               </div>
               <button
                 type="button"
                 onClick={() => setIsCreateUserModalOpen(false)}
-                className="flex h-8 w-8 items-center justify-center rounded-full text-xl text-[#64748B] transition hover:bg-[#E2E8F0] hover:text-[#0F2747] cursor-pointer"
+                aria-label="Close"
+                className="flex h-8 w-8 items-center justify-center rounded-lg text-[#4B5565] transition-colors hover:bg-[#F2F4F7] hover:text-[#111827] cursor-pointer"
               >
-                ×
+                <svg xmlns="http://www.w3.org/2000/svg" className="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={1.5}>
+                  <path strokeLinecap="round" strokeLinejoin="round" d="M6 18L18 6M6 6l12 12" />
+                </svg>
               </button>
             </div>
 
