@@ -38,9 +38,11 @@ export function clearUserSession() {
     if (typeof window === 'undefined') return;
     try {
         localStorage.removeItem('token');
+        localStorage.removeItem('access_token');
         localStorage.removeItem('user');
         localStorage.removeItem('role');
         document.cookie = 'token=; Max-Age=0; path=/;';
+        document.cookie = 'access_token=; Max-Age=0; path=/;';
         document.cookie = 'user=; Max-Age=0; path=/;';
     } catch (e) {
         console.warn('Session clearance warning:', e);
@@ -49,8 +51,8 @@ export function clearUserSession() {
 
 export function validateClientSession(): boolean {
     if (typeof window === 'undefined') return true;
-    const token = localStorage.getItem('token');
-    if (!token) return false;
+    const token = localStorage.getItem('access_token') || localStorage.getItem('token');
+    if (!token) return true;
     if (isTokenExpired(token)) {
         clearUserSession();
         return false;
