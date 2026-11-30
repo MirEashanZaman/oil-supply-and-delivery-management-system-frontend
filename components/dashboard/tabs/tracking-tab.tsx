@@ -71,7 +71,7 @@ export const TrackingTab: React.FC<TrackingTabProps> = ({
           </div>
         </div>
 
-        <div className="flex items-center gap-2.5">
+        <div className="flex flex-col sm:flex-row sm:items-center gap-2 sm:gap-2.5 w-full md:w-auto">
           <span className="text-xs font-medium text-[#4B5565] whitespace-nowrap inline-flex items-center gap-1.5">
             <Truck className="w-3.5 h-3.5 text-[#6B7487]" />
             <span>Consignment</span>
@@ -82,7 +82,7 @@ export const TrackingTab: React.FC<TrackingTabProps> = ({
               const ord = trackableOrders.find((o) => String(o.id) === e.target.value);
               if (ord) onSelectOrder(ord);
             }}
-            className="select select-bordered select-sm text-xs font-medium text-[#111827] border-[#CBD5E1] focus:border-[#0F2747] rounded-lg bg-white"
+            className="select select-bordered select-sm w-full sm:w-auto max-w-full text-xs font-medium text-[#111827] border-[#CBD5E1] focus:border-[#0F2747] rounded-lg bg-white truncate"
           >
             {trackableOrders.map((o) => (
               <option key={o.id} value={o.id}>
