@@ -2351,62 +2351,62 @@ export default function Dashboard() {
     }
 
     return (
-        <div className="w-full flex flex-col items-center">
+        <div className="w-full flex flex-col items-center pb-20 md:pb-0">
             <MyHeader name="Dashboard" message="Oil Supply & Delivery Operations Portal" />
             <MyNavigation />
 
             {cartToast && (
                 <div
                     role="status"
-                    className="fixed right-3 sm:right-5 top-5 z-[70] rounded-xl border border-emerald-200 bg-emerald-50 px-3 sm:px-4 py-2 sm:py-3 text-xs sm:text-sm font-semibold text-emerald-800 shadow-sm max-w-[90vw]"
+                    className="fixed right-3 sm:right-5 top-5 z-[70] rounded-xl border border-emerald-200 bg-emerald-50 px-3 sm:px-4 py-2 sm:py-3 text-xs sm:text-sm font-medium text-emerald-800 max-w-[92vw]"
                 >
                     {cartToast}
                 </div>
             )}
 
-            <div className="flex-1 flex flex-col items-center px-2 sm:px-6 w-full max-w-full overflow-x-hidden">
-                <div className="w-full max-w-[1200px] card bg-[#FFFFFF] border border-[#E2E8F0] shadow-sm rounded-2xl p-3.5 sm:p-6 mb-4 sm:mb-6 text-left">
-                    <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3 border-b border-[#E2E8F0] pb-4 sm:pb-6">
-                        <div className="flex items-center gap-3">
+            <div className="flex-1 flex flex-col items-center px-1 sm:px-6 w-full max-w-full overflow-x-hidden">
+                <div className="w-full max-w-[1200px] card bg-[#FFFFFF] border border-[#E2E8F0] rounded-2xl p-3.5 sm:p-6 mb-4 sm:mb-6 text-left">
+                    <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3 border-b border-[#E2E8F0] pb-4 sm:pb-5">
+                        <div className="flex items-center gap-3 min-w-0 w-full sm:w-auto">
                             {user.photoUrl ? (
                                 <img
                                     src={user.photoUrl}
                                     alt="User photo"
-                                    className="w-11 h-11 sm:w-14 sm:h-14 rounded-2xl object-cover border-2 border-[#E2E8F0] shadow-sm shrink-0"
+                                    className="w-11 h-11 sm:w-14 sm:h-14 rounded-2xl object-cover border border-[#E2E8F0] shrink-0"
                                     onError={(e) => {
                                         e.currentTarget.style.display = "none";
                                     }}
                                 />
                             ) : (
-                                <div className="w-11 h-11 sm:w-14 sm:h-14 rounded-2xl bg-[#0F2747] text-white flex items-center justify-center font-black text-xl sm:text-2xl shadow-sm shrink-0">
+                                <div className="w-11 h-11 sm:w-14 sm:h-14 rounded-2xl bg-[#0F2747] text-white flex items-center justify-center font-semibold text-lg sm:text-2xl shrink-0">
                                     {(user.userName || user.name || user.email || "U")[0].toUpperCase()}
                                 </div>
                             )}
-                            <div className="min-w-0">
+                            <div className="min-w-0 flex-1">
                                 <div className="flex items-center gap-2 flex-wrap">
-                                    <h2 className="text-base sm:text-xl font-extrabold text-[#0F2747] truncate">
+                                    <h2 className="text-base sm:text-xl font-medium text-[#111827] truncate">
                                         {user.userName || user.name}
                                     </h2>
-                                    <span className={`badge border-none font-bold text-[10px] sm:text-xs px-2 sm:px-3 py-0.5 ${getRoleBadgeColor(user.title || user.role || "")}`}>
+                                    <span className={`badge border-none font-medium text-[11px] sm:text-xs px-2 sm:px-2.5 py-0.5 ${getRoleBadgeColor(user.title || user.role || "")}`}>
                                         {user.title || user.role || "User"}
                                     </span>
                                 </div>
-                                <p className="text-[11px] sm:text-xs text-secondary-gray mt-0.5 truncate max-w-[240px] sm:max-w-none">
-                                    {user.email} {user.address ? `• ${user.address}` : ""}
+                                <p className="text-xs text-[#4B5565] mt-0.5 truncate">
+                                    {user.email} {user.address ? `· ${user.address}` : ""}
                                 </p>
                             </div>
                         </div>
 
-                        <div className="flex items-center gap-2 w-full sm:w-auto justify-start sm:justify-end flex-wrap pt-2 sm:pt-0">
+                        <div className="flex items-center gap-2 w-full sm:w-auto justify-between sm:justify-end flex-wrap pt-2 sm:pt-0 border-t sm:border-t-0 border-[#E2E8F0]/60">
                             {user.role === "Customer" && (
                                 <button
                                     type="button"
                                     onClick={() => setIsCartModalOpen(true)}
-                                    className="btn btn-accent btn-xs sm:btn-sm rounded-xl font-bold flex items-center gap-1.5"
+                                    className="btn btn-accent h-9 px-3 rounded-lg font-medium text-xs flex items-center gap-1.5 flex-1 sm:flex-initial justify-center"
                                 >
                                     <span>Delivery Cart</span>
                                     {cartTotalItems > 0 && (
-                                        <span className="badge badge-xs bg-[#0F2747] text-white border-none font-bold">
+                                        <span className="badge badge-xs bg-[#0F2747] text-white border-none font-mono tabular-nums font-medium">
                                             {cartTotalItems}
                                         </span>
                                     )}
@@ -2415,7 +2415,7 @@ export default function Dashboard() {
                             <button
                                 type="button"
                                 onClick={refreshDashboard}
-                                className="btn btn-ghost btn-xs sm:btn-sm text-[#0F2747] hover:bg-slate-100 rounded-xl font-bold"
+                                className="btn btn-ghost h-9 px-3 text-xs text-[#0F2747] bg-[#F5F7FA] hover:bg-[#ECEFF4] border border-[#E2E8F0] rounded-lg font-medium flex-1 sm:flex-initial"
                                 disabled={isDashboardRefreshing}
                             >
                                 {isDashboardRefreshing ? "Refreshing..." : "Refresh"}
@@ -2423,15 +2423,15 @@ export default function Dashboard() {
                             <button
                                 type="button"
                                 onClick={handleLogout}
-                                className="btn btn-ghost btn-xs sm:btn-sm text-[#DC2626] hover:bg-rose-50 rounded-xl font-bold"
+                                className="btn btn-ghost h-9 px-3 text-xs text-[#DC2626] bg-rose-50/60 hover:bg-rose-50 border border-rose-200 rounded-lg font-medium flex-1 sm:flex-initial"
                             >
-                                Sign Out
+                                Sign out
                             </button>
                         </div>
                     </div>
 
                     {(dashboardError || isDashboardRefreshing || lastSyncedAt) && (
-                        <div className={`mt-4 flex flex-col gap-2 rounded-xl border px-3 py-2 text-sm ${dashboardError ? "border-amber-200 bg-amber-50 text-amber-800" : "border-sky-200 bg-sky-50 text-sky-800"}`}>
+                        <div className={`mt-3.5 sm:mt-4 flex flex-col gap-1.5 rounded-xl border px-3 py-2 text-xs ${dashboardError ? "border-amber-200 bg-amber-50 text-amber-800" : "border-[#E2E8F0] bg-[#F5F7FA] text-[#4B5565]"}`}>
                             {isDashboardRefreshing && (
                                 <div className="flex items-center gap-2">
                                     <span className="loading loading-spinner loading-xs" />
@@ -2440,23 +2440,24 @@ export default function Dashboard() {
                             )}
                             {dashboardError && <div>{dashboardError}</div>}
                             {!dashboardError && !isDashboardRefreshing && (
-                                <div>Last synced at {lastSyncedAt}</div>
+                                <div className="font-mono tabular-nums">Last synced at {lastSyncedAt}</div>
                             )}
                         </div>
                     )}
 
-                    <div className="mt-4 sm:mt-6 grid grid-cols-2 sm:grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4">
+                    <div className="mt-4 sm:mt-5 grid grid-cols-2 lg:grid-cols-4 gap-2.5 sm:gap-4">
                         {dashboardMetrics.map((metric, idx) => (
                             <motion.div
                                 key={metric.label}
                                 initial={{ opacity: 0, y: 10 }}
                                 animate={{ opacity: 1, y: 0 }}
                                 transition={{ duration: 0.28, delay: idx * 0.05, ease: [0.22, 1, 0.36, 1] }}
+                                className="min-w-0"
                             >
-                                <SpotlightCard className={`rounded-xl border p-4 ${metric.tint}`}>
-                                    <div className="text-xs font-medium text-[#6B7487] truncate">{metric.label}</div>
-                                    <div className="mt-2 font-mono tabular-nums text-xl sm:text-2xl font-semibold text-[#111827] leading-none">{metric.value}</div>
-                                    <div className="mt-1.5 font-mono tabular-nums text-xs text-[#4B5565] line-clamp-1">{metric.detail}</div>
+                                <SpotlightCard className={`rounded-xl border p-3 sm:p-4 ${metric.tint}`}>
+                                    <div className="text-[11px] sm:text-xs font-medium text-[#6B7487] truncate">{metric.label}</div>
+                                    <div className="mt-1.5 sm:mt-2 font-mono tabular-nums text-base sm:text-2xl font-semibold text-[#111827] leading-none truncate">{metric.value}</div>
+                                    <div className="mt-1.5 font-mono tabular-nums text-[11px] sm:text-xs text-[#4B5565] truncate">{metric.detail}</div>
                                 </SpotlightCard>
                             </motion.div>
                         ))}
@@ -2489,7 +2490,7 @@ export default function Dashboard() {
                                         key={tab.id}
                                         type="button"
                                         onClick={() => setActiveTab(tab.id)}
-                                        className={`relative px-3.5 h-8 rounded-lg font-medium transition-colors text-xs shrink-0 cursor-pointer z-10 ${
+                                        className={`relative px-3.5 h-9 rounded-lg font-medium transition-colors text-xs shrink-0 cursor-pointer z-10 ${
                                             isCurrent ? "text-white" : "text-[#4B5565] hover:text-[#0F2747] hover:bg-[#F5F7FA]"
                                         }`}
                                     >
@@ -2832,6 +2833,80 @@ export default function Dashboard() {
                     }}
                 />
             )}
+
+            {/* Mobile-First Fixed Bottom Navigation Dock for Phone Users */}
+            <nav
+                aria-label="Mobile dashboard navigation"
+                className="md:hidden fixed bottom-0 inset-x-0 z-40 bg-white border-t border-[#E2E8F0] px-1.5 py-1.5 pb-[calc(0.375rem+env(safe-area-inset-bottom,0px))]"
+            >
+                <div className="grid grid-cols-5 gap-1 max-w-md mx-auto">
+                    {([
+                        {
+                            id: "overview" as DashboardTab,
+                            label: "Overview",
+                            icon: (
+                                <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24" strokeWidth={1.75}>
+                                    <path strokeLinecap="round" strokeLinejoin="round" d="M4 6a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2H6a2 2 0 01-2-2V6zm10 0a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2h-2a2 2 0 01-2-2V6zM4 16a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2H6a2 2 0 01-2-2v-2zm10 0a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2h-2a2 2 0 01-2-2v-2z" />
+                                </svg>
+                            ),
+                        },
+                        {
+                            id: "products" as DashboardTab,
+                            label: "Catalog",
+                            icon: (
+                                <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24" strokeWidth={1.75}>
+                                    <path strokeLinecap="round" strokeLinejoin="round" d="M20 7l-8-4-8 4m16 0l-8 4m8-4v10l-8 4m0-10L4 7m8 4v10M4 7v10l8 4" />
+                                </svg>
+                            ),
+                        },
+                        {
+                            id: "orders" as DashboardTab,
+                            label: "Orders",
+                            icon: (
+                                <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24" strokeWidth={1.75}>
+                                    <path strokeLinecap="round" strokeLinejoin="round" d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2" />
+                                </svg>
+                            ),
+                        },
+                        {
+                            id: "tracking" as DashboardTab,
+                            label: "Live GPS",
+                            icon: (
+                                <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24" strokeWidth={1.75}>
+                                    <path strokeLinecap="round" strokeLinejoin="round" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z" />
+                                    <path strokeLinecap="round" strokeLinejoin="round" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z" />
+                                </svg>
+                            ),
+                        },
+                        {
+                            id: (user.role === "Admin" || user.title === "Admin" ? "admin-monitoring" : "chat") as DashboardTab,
+                            label: user.role === "Admin" || user.title === "Admin" ? "Admin" : "Chat",
+                            icon: (
+                                <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24" strokeWidth={1.75}>
+                                    <path strokeLinecap="round" strokeLinejoin="round" d="M8 10h.01M12 10h.01M16 10h.01M9 16H5a2 2 0 01-2-2V6a2 2 0 012-2h14a2 2 0 012 2v8a2 2 0 01-2 2h-5l-5 5v-5z" />
+                                </svg>
+                            ),
+                        },
+                    ]).map((item) => {
+                        const active = activeTab === item.id;
+                        return (
+                            <button
+                                key={item.id}
+                                type="button"
+                                onClick={() => setActiveTab(item.id)}
+                                className={`flex flex-col items-center justify-center min-h-11 rounded-xl text-[11px] font-medium transition-colors cursor-pointer ${
+                                    active
+                                        ? "bg-[#0F2747] text-white"
+                                        : "text-[#4B5565] hover:bg-[#F5F7FA] hover:text-[#111827]"
+                                }`}
+                            >
+                                {item.icon}
+                                <span className="mt-0.5 truncate">{item.label}</span>
+                            </button>
+                        );
+                    })}
+                </div>
+            </nav>
         </div>
     );
 }
