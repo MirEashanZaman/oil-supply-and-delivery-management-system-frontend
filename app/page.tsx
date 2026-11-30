@@ -202,13 +202,13 @@ export default function Home() {
                         Procure certified fuel grades directly from refinery suppliers and regional dealers with live tanker telemetry and e-POD custody verification.
                     </p>
                 </div>
-                <div className="flex gap-3 items-center flex-wrap shrink-0">
+                <div className="flex gap-2.5 sm:gap-3 items-center flex-wrap w-full md:w-auto shrink-0">
                     {user ? (
                         <>
-                            <motion.div whileHover={{ scale: 1.02 }} whileTap={{ scale: 0.97 }}>
+                            <motion.div whileHover={{ scale: 1.02 }} whileTap={{ scale: 0.97 }} className="flex-1 sm:flex-initial">
                                 <Link
                                     href="/dashboard"
-                                    className="btn bg-[#F59E0B] hover:bg-[#D97706] text-[#111827] font-medium px-5 h-11 flex items-center gap-2 border-none rounded-lg"
+                                    className="btn bg-[#F59E0B] hover:bg-[#D97706] text-[#111827] font-medium px-5 h-11 w-full sm:w-auto flex items-center justify-center gap-2 border-none rounded-lg"
                                 >
                                     <span>Open Dashboard</span>
                                     <ArrowRight className="w-4 h-4" />
@@ -224,19 +224,19 @@ export default function Home() {
                         </>
                     ) : (
                         <>
-                            <motion.div whileHover={{ scale: 1.02 }} whileTap={{ scale: 0.97 }}>
+                            <motion.div whileHover={{ scale: 1.02 }} whileTap={{ scale: 0.97 }} className="flex-1 sm:flex-initial">
                                 <Link
                                     href="/login"
-                                    className="btn bg-[#F59E0B] hover:bg-[#D97706] text-[#111827] font-medium px-5 h-11 flex items-center gap-2 border-none rounded-lg"
+                                    className="btn bg-[#F59E0B] hover:bg-[#D97706] text-[#111827] font-medium px-5 h-11 w-full sm:w-auto flex items-center justify-center gap-2 border-none rounded-lg"
                                 >
                                     <span>Sign in</span>
                                     <ArrowRight className="w-4 h-4" />
                                 </Link>
                             </motion.div>
-                            <motion.div whileHover={{ scale: 1.02 }} whileTap={{ scale: 0.97 }}>
+                            <motion.div whileHover={{ scale: 1.02 }} whileTap={{ scale: 0.97 }} className="flex-1 sm:flex-initial">
                                 <Link
                                     href="/registration"
-                                    className="btn bg-transparent text-slate-200 border border-white/25 hover:bg-white/10 rounded-lg h-11 px-4 font-medium"
+                                    className="btn bg-transparent text-slate-200 border border-white/25 hover:bg-white/10 rounded-lg h-11 px-4 w-full sm:w-auto flex items-center justify-center font-medium"
                                 >
                                     Register
                                 </Link>
@@ -311,7 +311,7 @@ export default function Home() {
                                     />
                                 </motion.div>
 
-                                <div className="absolute inset-0 bg-black/55 flex flex-col justify-end p-6 md:p-12 pb-14 md:pb-14 text-left text-white">
+                                <div className="absolute inset-0 bg-black/55 flex flex-col justify-end p-5 sm:p-6 md:p-12 pb-12 sm:pb-14 text-left text-white">
                                     <motion.div
                                         initial={{ opacity: 0, y: 12 }}
                                         animate={{ opacity: 1, y: 0 }}
@@ -321,20 +321,20 @@ export default function Home() {
                                             <span className="inline-flex rounded-full h-2 w-2 bg-[#F59E0B]"></span>
                                             <span>{activeSlide.badge}</span>
                                         </div>
-                                        <h3 className="text-2xl md:text-4xl font-medium max-w-2xl leading-tight text-white">
+                                        <h3 className="text-xl sm:text-2xl md:text-4xl font-medium max-w-2xl leading-tight text-white">
                                             {activeSlide.title}
                                         </h3>
-                                        <p className="text-xs md:text-sm text-slate-200 mt-2 max-w-xl leading-relaxed">
+                                        <p className="text-xs md:text-sm text-slate-200 mt-2 max-w-xl leading-relaxed line-clamp-3 sm:line-clamp-none">
                                             {activeSlide.tagline}
                                         </p>
-                                        <div className="mt-5 flex gap-3">
+                                        <div className="mt-4 sm:mt-5 flex gap-2.5 sm:gap-3 flex-wrap">
                                             <motion.div whileHover={{ scale: 1.02 }} whileTap={{ scale: 0.97 }}>
-                                                <Link href="/dashboard" className="btn bg-[#F59E0B] hover:bg-[#D97706] text-[#111827] btn-sm md:btn-md font-medium border-none rounded-lg">
+                                                <Link href="/dashboard" className="btn bg-[#F59E0B] hover:bg-[#D97706] text-[#111827] h-10 px-4 text-xs sm:text-sm font-medium border-none rounded-lg">
                                                     Explore Products
                                                 </Link>
                                             </motion.div>
                                             <motion.div whileHover={{ scale: 1.02 }} whileTap={{ scale: 0.97 }}>
-                                                <Link href="/about" className="btn bg-transparent btn-sm md:btn-md text-white border border-white/40 hover:bg-white/15 rounded-lg font-medium">
+                                                <Link href="/about" className="btn bg-transparent h-10 px-4 text-xs sm:text-sm text-white border border-white/40 hover:bg-white/15 rounded-lg font-medium">
                                                     Learn Logistics
                                                 </Link>
                                             </motion.div>
@@ -345,7 +345,7 @@ export default function Home() {
                         </AnimatePresence>
                     )}
 
-                    <div className="absolute left-4 right-4 top-1/2 -translate-y-1/2 flex justify-between z-20 pointer-events-none">
+                    <div className="absolute top-3 right-3 sm:left-4 sm:right-4 sm:top-1/2 sm:-translate-y-1/2 flex gap-1.5 sm:justify-between z-20 pointer-events-none">
                         <motion.button
                             whileHover={{ scale: 1.08 }}
                             whileTap={{ scale: 0.92 }}
