@@ -135,13 +135,24 @@ async function writeStoredMessages(messages: ChatMessage[]) {
     }
 }
 
+function sanitizeInputText(val: unknown, maxLen: number): string {
+    if (typeof val !== "string") return "";
+    return val
+        .replace(/<script[\s\S]*?>[\s\S]*?<\/script>/gi, "")
+        .replace(/<\/?[a-z][^>]*>/gi, "")
+        .replace(/javascript\s*:/gi, "")
+        .trim()
+        .slice(0, maxLen);
+}
+
 export async function POST(request: Request) {
     try {
         const body = await request.json();
         const { id: clientId, sender, email, role, topic, message, channel, timestamp: clientTimestamp } = body;
-        const normalizedChannel = normalizeChannel(channel || "oil-supply-chat");
+        const normalizedChannel = normalizeChannel(sanitizeInputText(channel || "oil-supply-chat", 120));
 
-        if (!message || !message.trim()) {
+        const cleanMessage = sanitizeInputText(message, 2000);
+        if (!cleanMessage) {
             return NextResponse.json(
                 { success: false, error: "Message content cannot be empty." },
                 { status: 400 }
@@ -149,16 +160,16 @@ export async function POST(request: Request) {
         }
 
         const effectiveTimestamp = (typeof clientTimestamp === "string" && clientTimestamp.trim())
-            ? clientTimestamp.trim()
+            ? sanitizeInputText(clientTimestamp, 40)
             : new Date().toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" });
 
         const messageData: ChatMessage = {
-            id: (typeof clientId === "string" && clientId.trim()) ? clientId.trim() : `msg_${Date.now()}_${Math.random().toString(36).substring(2, 7)}`,
-            sender: sender?.trim() || "Anonymous User",
-            email: email?.trim() || "user@oilsupply.com",
-            role: role?.trim() || "Customer",
-            topic: topic?.trim() || "General Inquiry",
-            message: message.trim(),
+            id: (typeof clientId === "string" && clientId.trim()) ? sanitizeInputText(clientId, 80) : `msg_${Date.now()}_${Math.random().toString(36).substring(2, 7)}`,
+            sender: sanitizeInputText(sender, 100) || "Anonymous User",
+            email: sanitizeInputText(email, 160) || "user@oilsupply.com",
+            role: sanitizeInputText(role, 40) || "Customer",
+            topic: sanitizeInputText(topic, 120) || "General Inquiry",
+            message: cleanMessage,
             timestamp: effectiveTimestamp,
             channel: normalizedChannel,
         };
