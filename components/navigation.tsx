@@ -44,6 +44,7 @@ export default function Navigation() {
 
     return (
         <motion.nav
+            aria-label="Primary site navigation"
             initial={{ opacity: 0, y: -6 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.32, ease: [0.22, 1, 0.36, 1] }}
@@ -68,6 +69,7 @@ export default function Navigation() {
                             <Link
                                 key={link.href}
                                 href={link.href}
+                                aria-current={active ? "page" : undefined}
                                 className={`relative px-3.5 h-9 inline-flex items-center rounded-lg text-xs font-medium transition-colors z-10 ${
                                     active
                                         ? link.href === "/dashboard"
@@ -152,6 +154,7 @@ export default function Navigation() {
                         className="md:hidden w-10 h-10 inline-flex items-center justify-center rounded-lg bg-[#163860] text-white hover:bg-[#1E4A7D] transition-colors cursor-pointer"
                         aria-label="Toggle navigation menu"
                         aria-expanded={mobileMenuOpen}
+                        aria-controls="mobile-primary-menu"
                     >
                         {mobileMenuOpen ? <X className="w-5 h-5" /> : <Menu className="w-5 h-5" />}
                     </button>
@@ -161,6 +164,7 @@ export default function Navigation() {
             <AnimatePresence>
                 {mobileMenuOpen && (
                     <motion.div
+                        id="mobile-primary-menu"
                         initial={{ opacity: 0, height: 0 }}
                         animate={{ opacity: 1, height: "auto" }}
                         exit={{ opacity: 0, height: 0 }}
@@ -172,6 +176,7 @@ export default function Navigation() {
                                 <Link
                                     key={link.href}
                                     href={link.href}
+                                    aria-current={isActive(link.href) ? "page" : undefined}
                                     onClick={() => setMobileMenuOpen(false)}
                                     className={`px-3.5 min-h-11 flex items-center justify-between rounded-lg text-sm font-medium transition-colors ${
                                         isActive(link.href)
