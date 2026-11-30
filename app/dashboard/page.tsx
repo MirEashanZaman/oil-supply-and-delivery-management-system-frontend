@@ -2358,6 +2358,8 @@ export default function Dashboard() {
             {cartToast && (
                 <div
                     role="status"
+                    aria-live="polite"
+                    aria-atomic="true"
                     className="fixed right-3 sm:right-5 top-5 z-[70] rounded-xl border border-emerald-200 bg-emerald-50 px-3 sm:px-4 py-2 sm:py-3 text-xs sm:text-sm font-medium text-emerald-800 max-w-[92vw]"
                 >
                     {cartToast}
@@ -2463,7 +2465,11 @@ export default function Dashboard() {
                         ))}
                     </div>
 
-                    <div className="flex items-center gap-1.5 sm:gap-2 overflow-x-auto pt-4 pb-1 no-scrollbar w-full">
+                    <div
+                        role="tablist"
+                        aria-label="Dashboard sections"
+                        className="flex items-center gap-1.5 sm:gap-2 overflow-x-auto pt-4 pb-1 no-scrollbar w-full"
+                    >
                         {([
                             { id: "overview" as DashboardTab, label: "Overview", show: true },
                             { id: "products" as DashboardTab, label: `Products (${products.length})`, show: true },
@@ -2488,6 +2494,10 @@ export default function Dashboard() {
                                 return (
                                     <button
                                         key={tab.id}
+                                        id={`dashboard-tab-${tab.id}`}
+                                        role="tab"
+                                        aria-selected={isCurrent}
+                                        aria-controls={`dashboard-panel-${tab.id}`}
                                         type="button"
                                         onClick={() => setActiveTab(tab.id)}
                                         className={`relative px-3.5 h-9 rounded-lg font-medium transition-colors text-xs shrink-0 cursor-pointer z-10 ${
@@ -2512,6 +2522,9 @@ export default function Dashboard() {
                 <AnimatePresence mode="wait">
                 <motion.div
                     key={activeTab}
+                    id={`dashboard-panel-${activeTab}`}
+                    role="tabpanel"
+                    aria-labelledby={`dashboard-tab-${activeTab}`}
                     initial={{ opacity: 0, y: 8 }}
                     animate={{ opacity: 1, y: 0 }}
                     exit={{ opacity: 0, y: -6 }}
@@ -2893,6 +2906,8 @@ export default function Dashboard() {
                             <button
                                 key={item.id}
                                 type="button"
+                                aria-current={active ? "page" : undefined}
+                                aria-label={item.label}
                                 onClick={() => setActiveTab(item.id)}
                                 className={`flex flex-col items-center justify-center min-h-11 rounded-xl text-[11px] font-medium transition-colors cursor-pointer ${
                                     active
