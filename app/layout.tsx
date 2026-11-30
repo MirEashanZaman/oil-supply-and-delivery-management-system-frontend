@@ -38,8 +38,16 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
         <link rel="preload" as="image" href="/Brent%20Crude%20Oil.webp" type="image/webp" fetchPriority="high" />
       </head>
       <body className="min-h-full w-full flex flex-col items-center overflow-x-hidden bg-[#F5F7FA] text-[#111827] px-3 py-3 sm:px-6 sm:py-6">
+        <a
+          href="#main-content"
+          className="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-[100] focus:px-4 focus:py-2 focus:rounded-lg focus:bg-[#0F2747] focus:text-white focus:text-xs focus:font-semibold focus:border focus:border-[#F59E0B]"
+        >
+          Skip to main content
+        </a>
         <KeepAliveHeartbeat />
-        {children}
+        <div id="main-content" className="w-full flex flex-col items-center">
+          {children}
+        </div>
       </body>
     </html>
   );
