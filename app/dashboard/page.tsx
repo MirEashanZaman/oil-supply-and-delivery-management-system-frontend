@@ -11,6 +11,7 @@ import UberMapTracker from "@/components/uber-map-tracker";
 import { SpotlightCard } from "@/components/ui/motion-primitives";
 import { getPusherClient, ChatMessage } from "@/lib/pusher";
 import { checkEmailUniqueness } from "@/lib/email-checker";
+import { clearUserSession } from "@/lib/session-auth";
 import { API_ENDPOINT, API_ENDPOINT as apiBase } from "@/lib/api";
 
 import {
@@ -2335,7 +2336,7 @@ export default function Dashboard() {
     };
 
     const handleLogout = () => {
-        localStorage.removeItem("user");
+        clearUserSession();
         router.push("/login");
     };
 
