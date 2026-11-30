@@ -1,6 +1,4 @@
-# See https://help.github.com/articles/ignoring-files/ for more about ignoring files.
-
-# dependencies
+# Dependencies
 /node_modules
 /.pnp
 .pnp.*
@@ -10,49 +8,76 @@
 !.yarn/releases
 !.yarn/versions
 
-# testing
+# Testing & coverage
 /coverage
+/.nyc_output
 
-# next.js
+# Next.js build outputs
 /.next/
 /out/
-
-# production
 /build
-android/**/*.jks
-android/**/*.keystore
-android/**/*.p12
-android/**/keystore.properties
+/dist
 
-# misc
-.DS_Store
+# TypeScript & linters
+*.tsbuildinfo
+next-env.d.ts
+.eslintcache
+
+# Environment variables & secrets
+.env
+.env.*
+!.env.example
+!.env.production.example
 *.pem
-.claude-flow
-.agents
-.agents/
-.agent/
-agency-agents/
+*.key
+*.crt
 
-# debug
+# Logs & debug files
+*.log
 npm-debug.log*
 yarn-debug.log*
 yarn-error.log*
 .pnpm-debug.log*
 
-# env files (can opt-in for committing if needed)
-.env*
+# Temporary archives & runtime files
+tmp/
+temp/
+*.zip
+*.tar
+*.gz
+*.rar
+data/reviews.json
 
-# vercel
-.vercel
+# Mobile native build artifacts & signing keys
+android/.gradle/
+android/app/build/
+android/build/
+android/local.properties
+android/**/*.jks
+android/**/*.keystore
+android/**/*.p12
+android/**/keystore.properties
+ios/App/Pods/
+ios/App/build/
+ios/DerivedData/
 
-# typescript
-*.tsbuildinfo
-next-env.d.ts
-*.log
-
-# ide
+# Cloud, IDE & OS metadata
+.vercel/
+.DS_Store
+._*
+Thumbs.db
+ehthumbs.db
+Desktop.ini
 .vscode/
 .idea/
 *.swp
 *.swo
+*~
 
+# AI & Agent tooling directories
+.claude-flow
+.claude-flow/
+.agents
+.agents/
+.agent/
+agency-agents/
