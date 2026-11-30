@@ -336,7 +336,7 @@ export const CheckoutPaymentModal: React.FC<CheckoutPaymentModalProps> = ({
                                         <p className="text-xs text-emerald-700 bg-emerald-50 border border-emerald-200 rounded-lg p-2.5 mb-3 font-medium">
                                             {sourcingNotice}
                                         </p>
-                                        <div className="grid grid-cols-2 gap-3 mb-3">
+                                        <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5 sm:gap-3 mb-3">
                                             <button
                                                 type="button"
                                                 onClick={() => {
@@ -502,7 +502,7 @@ export const CheckoutPaymentModal: React.FC<CheckoutPaymentModalProps> = ({
                                 </button>
                             </div>
 
-                            <div className="grid grid-cols-2 gap-3">
+                            <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                                 <div>
                                     <label className="block text-xs font-medium text-[#4B5565] mb-1">Card network</label>
                                     <select
@@ -591,7 +591,7 @@ export const CheckoutPaymentModal: React.FC<CheckoutPaymentModalProps> = ({
                                 </button>
                             </div>
 
-                            <div className="grid grid-cols-2 gap-3">
+                            <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                                 <div>
                                     <label className="block text-xs font-medium text-[#4B5565] mb-1">MFS provider</label>
                                     <select
@@ -620,7 +620,7 @@ export const CheckoutPaymentModal: React.FC<CheckoutPaymentModalProps> = ({
 
                     {paymentMethod === "bank" && (
                         <div className="space-y-3">
-                            <div className="grid grid-cols-2 gap-3">
+                            <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                                 <div>
                                     <label className="block text-xs font-medium text-[#4B5565] mb-1">Issuing bank</label>
                                     <select
@@ -648,18 +648,18 @@ export const CheckoutPaymentModal: React.FC<CheckoutPaymentModalProps> = ({
                     )}
                 </div>
 
-                <div className="flex gap-3 pt-2">
+                <div className="flex flex-col-reverse sm:flex-row gap-2.5 sm:gap-3 pt-2">
                     <button
                         type="button"
                         onClick={isMultiCheckout ? onReturnToCart : onClose}
-                        className="w-1/3 py-3 rounded-lg border border-[#E2E8F0] text-[#111827] font-medium text-xs sm:text-sm hover:bg-[#F8F9FB] transition-colors cursor-pointer"
+                        className="w-full sm:w-1/3 py-3 rounded-lg border border-[#E2E8F0] text-[#111827] font-medium text-xs sm:text-sm hover:bg-[#F8F9FB] transition-colors cursor-pointer"
                     >
                         {isMultiCheckout ? "Return to Cart" : "Cancel"}
                     </button>
                     <button
                         type="button"
                         onClick={onLaunchSandboxGateway}
-                        className="w-2/3 py-3 rounded-lg bg-[#F59E0B] hover:bg-[#D97706] text-[#111827] font-medium text-xs sm:text-sm transition-colors cursor-pointer border-none flex items-center justify-center gap-2"
+                        className="w-full sm:w-2/3 py-3 rounded-lg bg-[#F59E0B] hover:bg-[#D97706] text-[#111827] font-medium text-xs sm:text-sm transition-colors cursor-pointer border-none flex items-center justify-center gap-2"
                     >
                         <svg xmlns="http://www.w3.org/2000/svg" className="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth="1.5">
                             <path strokeLinecap="round" strokeLinejoin="round" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z" />
