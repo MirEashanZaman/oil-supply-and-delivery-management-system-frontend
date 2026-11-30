@@ -139,16 +139,16 @@ export const ProductsTab: React.FC<ProductsTabProps> = ({
         </div>
 
         {productCategories.length > 1 && (
-          <div className="flex flex-wrap items-center gap-1.5 pt-3 border-t border-[#F1F5F9]">
-            <span className="text-xs font-bold text-secondary-gray mr-1">Filter by Category:</span>
+          <div className="flex flex-nowrap sm:flex-wrap items-center gap-1.5 pt-3 border-t border-[#F1F5F9] overflow-x-auto no-scrollbar pb-1">
+            <span className="text-xs font-medium text-[#4B5565] mr-1 shrink-0">Category:</span>
             {productCategories.map((cat) => (
               <button
                 key={cat}
                 type="button"
                 onClick={() => setSelectedProductCategory(cat)}
-                className={`px-3 py-1 text-xs font-bold rounded-lg transition-all cursor-pointer ${selectedProductCategory === cat
-                  ? "bg-[#0F2747] text-white shadow-sm"
-                  : "bg-[#F1F5F9] text-secondary-gray hover:bg-[#E2E8F0] hover:text-dark-slate"
+                className={`px-3 py-1.5 text-xs font-medium rounded-lg transition-colors cursor-pointer shrink-0 ${selectedProductCategory === cat
+                  ? "bg-[#0F2747] text-white"
+                  : "bg-[#F5F7FA] text-[#4B5565] hover:bg-[#E2E8F0] hover:text-[#111827]"
                   }`}
               >
                 {cat}
