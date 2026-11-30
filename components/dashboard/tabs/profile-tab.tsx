@@ -284,12 +284,12 @@ export const ProfileTab: React.FC<ProfileTabProps> = ({
             </div>
           </div>
 
-          <div className="flex justify-between items-center pt-4 border-t border-[#E2E8F0]">
+          <div className="flex flex-col-reverse sm:flex-row justify-between items-stretch sm:items-center gap-3 pt-4 border-t border-[#E2E8F0]">
             {onDeleteAccount ? (
               <button
                 type="button"
                 onClick={onDeleteAccount}
-                className="text-xs text-[#DC2626] hover:underline font-bold cursor-pointer"
+                className="text-xs text-[#DC2626] hover:underline font-medium cursor-pointer text-center sm:text-left py-2 sm:py-0"
               >
                 Permanently Delete Account
               </button>
@@ -299,7 +299,7 @@ export const ProfileTab: React.FC<ProfileTabProps> = ({
             <button
               type="submit"
               disabled={isUploading}
-              className="btn btn-primary font-bold text-xs rounded-xl shadow-sm px-6"
+              className="btn btn-primary font-medium text-xs rounded-lg px-6 h-10 w-full sm:w-auto"
             >
               {isUploading ? "Saving..." : "Save Changes"}
             </button>
