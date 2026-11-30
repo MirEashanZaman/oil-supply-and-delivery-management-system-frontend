@@ -66,9 +66,41 @@ export async function GET() {
   });
 }
 
+function sanitizeReviewText(val: unknown, maxLen: number): string {
+  if (typeof val !== "string") return "";
+  return val
+    .replace(/<script[\s\S]*?>[\s\S]*?<\/script>/gi, "")
+    .replace(/<\/?[a-z][^>]*>/gi, "")
+    .replace(/javascript\s*:/gi, "")
+    .trim()
+    .slice(0, maxLen);
+}
+
 export async function POST(req: NextRequest) {
   try {
-    const body = await req.json();
+    const rawBody = await req.json();
+    const orderId = Number(rawBody?.orderId);
+    if (!Number.isFinite(orderId) || orderId <= 0) {
+      return NextResponse.json(
+        { message: "Valid orderId is required" },
+        { status: 400 }
+      );
+    }
+
+    const numericRating = Number(rawBody?.rating);
+    const clampedRating = Number.isFinite(numericRating)
+      ? Math.min(5, Math.max(1, Math.round(numericRating)))
+      : 5;
+
+    const body = {
+      ...rawBody,
+      orderId,
+      rating: clampedRating,
+      comment: sanitizeReviewText(rawBody?.comment, 1000),
+      customerName: sanitizeReviewText(rawBody?.customerName, 120),
+      customerEmail: sanitizeReviewText(rawBody?.customerEmail, 160),
+      productName: sanitizeReviewText(rawBody?.productName, 140),
+    };
 
     const existing = await readStoredReviewsFile();
     const updated = [
