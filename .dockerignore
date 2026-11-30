@@ -2,5 +2,7 @@ node_modules
 .next
 .git
 .env*
+.agents
+coverage
 npm-debug.log*
 android
