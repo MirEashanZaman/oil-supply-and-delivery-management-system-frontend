@@ -566,29 +566,29 @@ export const OverviewTab: React.FC<OverviewTabProps> = ({
         </div>
 
         <div className="space-y-4">
-          <div className="grid grid-cols-6 sm:grid-cols-12 gap-2 sm:gap-3 items-end h-48 sm:h-56 pt-4 pb-2 px-2 bg-slate-50 rounded-2xl border border-slate-200">
+          <div className="grid grid-cols-12 gap-1 sm:gap-3 items-end h-44 sm:h-56 pt-4 pb-2 px-1.5 sm:px-3 bg-[#F8F9FB] rounded-2xl border border-[#E2E8F0]">
             {monthlyAnalyticsData.map((data) => {
               const formattedValue = data.revenue >= 1000
                 ? `$${(data.revenue / 1000).toFixed(1)}k`
                 : `$${Math.round(data.revenue)}`;
 
               return (
-                <div key={data.month} className="flex flex-col items-center h-full justify-end group relative">
-                  <div className="absolute -top-10 left-1/2 -translate-x-1/2 bg-[#0F2747] text-white px-2 py-1 rounded-lg text-[10px] font-bold shadow-lg opacity-0 group-hover:opacity-100 transition-all pointer-events-none z-30 whitespace-nowrap border border-white/20">
-                    <span className="text-[#F59E0B]">{formattedValue}</span>
-                    <span className="text-slate-300 ml-1">({data.volumeLiters.toLocaleString()} L)</span>
+                <div key={data.month} className="flex flex-col items-center h-full justify-end group relative min-w-0">
+                  <div className="absolute -top-10 left-1/2 -translate-x-1/2 bg-[#0F2747] text-white px-2 py-1 rounded-lg text-[10px] font-medium opacity-0 group-hover:opacity-100 transition-opacity pointer-events-none z-30 whitespace-nowrap border border-white/20">
+                    <span className="text-[#F59E0B] font-mono tabular-nums">{formattedValue}</span>
+                    <span className="text-slate-300 ml-1 font-mono tabular-nums">({data.volumeLiters.toLocaleString()} L)</span>
                   </div>
 
-                  <div className="text-[10px] font-bold text-slate-500 mb-1 opacity-0 group-hover:opacity-100 transition-opacity hidden sm:block">
+                  <div className="text-[10px] font-mono tabular-nums font-medium text-[#4B5565] mb-1 opacity-0 group-hover:opacity-100 transition-opacity hidden sm:block">
                     {formattedValue}
                   </div>
-                  <div className="w-full max-w-[28px] bg-[#ECEFF4] rounded-t-md overflow-hidden flex flex-col justify-end h-full">
+                  <div className="w-full max-w-[26px] bg-[#ECEFF4] rounded-t-md overflow-hidden flex flex-col justify-end h-full">
                     <div
                       style={{ height: `${data.barHeightPercent}%` }}
                       className="w-full bg-[#0F2747] group-hover:bg-[#F59E0B] transition-colors rounded-t-md"
                     />
                   </div>
-                  <span className="font-mono text-[11px] font-medium text-[#4B5565] mt-2">
+                  <span className="font-mono text-[9px] sm:text-[11px] font-medium text-[#4B5565] mt-1.5 sm:mt-2 truncate">
                     {data.month}
                   </span>
                 </div>
