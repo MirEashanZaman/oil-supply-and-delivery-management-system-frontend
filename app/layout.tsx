@@ -1,14 +1,19 @@
 import type { Metadata, Viewport } from "next";
+import type { ReactNode } from "react";
 import "./globals.css";
 import KeepAliveHeartbeat from "@/components/keep-alive";
+import PwaInstallPrompt from "@/components/pwa-install-prompt";
 
 export const metadata: Metadata = {
   title: "Oil Supply & Delivery Management System",
   description: "Enterprise petroleum supply, refinery dispatch, and tanker delivery management platform",
   manifest: "/manifest.json",
   icons: {
-    icon: "/LOGO.webp",
-    apple: "/LOGO.webp",
+    icon: [
+      { url: "/icon-192.png", sizes: "192x192", type: "image/png" },
+      { url: "/icon-512.png", sizes: "512x512", type: "image/png" },
+    ],
+    apple: "/icon-192.png",
   },
   appleWebApp: {
     capable: true,
@@ -26,7 +31,7 @@ export const viewport: Viewport = {
   themeColor: "#0F2747",
 };
 
-export default function RootLayout({ children }: LayoutProps<"/">) {
+export default function RootLayout({ children }: Readonly<{ children: ReactNode }>) {
   return (
     <html
       lang="en"
@@ -48,6 +53,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
         <div id="main-content" className="w-full flex flex-col items-center">
           {children}
         </div>
+        <PwaInstallPrompt />
       </body>
     </html>
   );
