@@ -1,23 +1,50 @@
 {
+  "id": "/",
   "name": "Oil Supply & Delivery Management System",
   "short_name": "OSDMS",
-  "description": "Enterprise Petroleum & Oil Logistics Supply Chain Platform",
-  "start_url": "/dashboard",
+  "description": "Enterprise Petroleum Supply, Refinery Dispatch & Live Tanker Tracking Platform",
+  "start_url": "/",
+  "scope": "/",
   "display": "standalone",
+  "display_override": ["standalone", "minimal-ui"],
   "background_color": "#0F2747",
   "theme_color": "#0F2747",
   "orientation": "portrait-primary",
+  "categories": ["business", "logistics", "utilities"],
   "icons": [
     {
-      "src": "/LOGO.webp",
-      "sizes": "192x192 512x512",
-      "type": "image/webp",
-      "purpose": "any maskable"
+      "src": "/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
     },
     {
-      "src": "/favicon.ico",
-      "sizes": "64x64 32x32 24x24 16x16",
-      "type": "image/x-icon"
+      "src": "/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ],
+  "shortcuts": [
+    {
+      "name": "Operations Dashboard",
+      "short_name": "Dashboard",
+      "description": "Open petroleum orders, inventory & dispatch",
+      "url": "/dashboard",
+      "icons": [{ "src": "/icon-192.png", "sizes": "192x192", "type": "image/png" }]
+    },
+    {
+      "name": "Sign In",
+      "short_name": "Sign In",
+      "description": "Access Customer, Dealer, Supplier or Driver portal",
+      "url": "/login",
+      "icons": [{ "src": "/icon-192.png", "sizes": "192x192", "type": "image/png" }]
     }
   ]
 }
