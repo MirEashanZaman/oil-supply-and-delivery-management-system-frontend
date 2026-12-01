@@ -24,6 +24,9 @@ jobs:
       - name: Install dependencies
         run: npm install
 
+      - name: Generate Next.js Type Definitions
+        run: npx next typegen
+
       - name: Run TypeScript Typecheck
         run: npx tsc --noEmit
 
