@@ -4,7 +4,7 @@ import { useEffect, useState } from "react";
 import Link from "next/link";
 import { useRouter, usePathname } from "next/navigation";
 import { motion, AnimatePresence } from "motion/react";
-import { Menu, X, LogOut, ArrowRight, Compass, LayoutDashboard } from "lucide-react";
+import { Menu, X, LogOut, ArrowRight, Compass, LayoutDashboard, Download } from "lucide-react";
 import { clearUserSession } from "@/lib/session-auth";
 
 const NAV_LINKS = [
@@ -20,6 +20,7 @@ export default function Navigation() {
     const pathname = usePathname();
     const [user, setUser] = useState<any>(null);
     const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
+    const [showInstallAction, setShowInstallAction] = useState(false);
 
     useEffect(() => {
         const stored = localStorage.getItem("user");
@@ -30,6 +31,15 @@ export default function Navigation() {
                 setUser(null);
             }
         }
+
+        const isStandalone =
+            window.matchMedia("(display-mode: standalone)").matches ||
+            (window.navigator as any).standalone === true;
+        setShowInstallAction(!isStandalone);
+
+        const handleInstalled = () => setShowInstallAction(false);
+        window.addEventListener("osdms-pwa-installed", handleInstalled);
+        return () => window.removeEventListener("osdms-pwa-installed", handleInstalled);
     }, []);
 
     const handleLogout = () => {
@@ -94,6 +104,18 @@ export default function Navigation() {
                 </div>
 
                 <div className="flex items-center gap-2">
+                    {showInstallAction && (
+                        <button
+                            type="button"
+                            onClick={() => window.dispatchEvent(new CustomEvent("osdms-open-install"))}
+                            className="hidden sm:inline-flex items-center gap-1.5 px-3 h-9 rounded-lg border border-[#1E4A7D] bg-[#163860] hover:bg-[#1E4A7D] text-white text-xs font-medium transition-colors cursor-pointer"
+                            title="Install OSDMS Web App"
+                        >
+                            <Download className="w-3.5 h-3.5 text-[#F59E0B]" />
+                            <span>Install App</span>
+                        </button>
+                    )}
+
                     {!user ? (
                         <>
                             <Link
@@ -192,6 +214,20 @@ export default function Navigation() {
                             ))}
 
                             <div className="pt-2.5 mt-1 border-t border-[#163860] flex flex-col gap-2">
+                                {showInstallAction && (
+                                    <button
+                                        type="button"
+                                        onClick={() => {
+                                            setMobileMenuOpen(false);
+                                            window.dispatchEvent(new CustomEvent("osdms-open-install"));
+                                        }}
+                                        className="w-full min-h-11 flex items-center justify-center gap-2 rounded-lg border border-[#1E4A7D] bg-[#163860] text-white font-medium text-sm cursor-pointer"
+                                    >
+                                        <Download className="w-4 h-4 text-[#F59E0B]" />
+                                        <span>Install OSDMS App</span>
+                                    </button>
+                                )}
+
                                 {!user ? (
                                     <div className="grid grid-cols-2 gap-2">
                                         <Link
